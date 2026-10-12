@@ -29,6 +29,15 @@ pnvim() {
         "$@"
 }
 
+# Typst nvim
+tnvim() {
+    tmux new-session \; \
+        send-keys "typst watch $1" Enter \; \
+        new-window \; \
+        send-keys "(evince ${1%.*}.pdf || open ${1%.*}.pdf) & nvim $1" Enter \; \
+        select-pane -L
+}
+
 
 # Set the prompt
 autoload -U colors && colors
