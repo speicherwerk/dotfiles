@@ -42,7 +42,7 @@ tnvim() {
 
 # Set the prompt
 autoload -U colors && colors
-PROMPT="%{$fg_bold[magenta]%}%n%{$fg[blue]%}@%{$fg_bold[magenta]%}%1d%{$reset_color%}: "
+PROMPT="@%{$fg_bold[magenta]%}%1d%{$reset_color%}: "
 
 # History settings
 HISTFILE=~/.zsh_history
