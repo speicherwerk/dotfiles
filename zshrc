@@ -29,12 +29,13 @@ pnvim() {
         "$@"
 }
 
-# Typst nvim
+# Typst nvim with project root ..
 tnvim() {
+    typst compile --root .. "$1"
     tmux new-session \; \
-        send-keys "typst watch $1" Enter \; \
+        send-keys "typst watch --root .. $1" Enter \; \
         new-window \; \
-        send-keys "(evince ${1%.*}.pdf || open ${1%.*}.pdf) & nvim $1" Enter \; \
+        send-keys "(okular ${1%.*}.pdf > /dev/null 2>&1 || open ${1%.*}.pdf) & nvim $1" Enter \; \
         select-pane -L
 }
 
